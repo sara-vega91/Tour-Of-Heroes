@@ -1,0 +1,39 @@
+<h2>{{ hero.name | uppercase }} Details:</h2>
+
+<!-- Interpolación -->
+<div><span>id: </span> {{ hero.id }}</div>
+<div><span>name:</span> {{ hero.name }}</div>
+
+<div>
+  <!-- [(ngModel)] vincula la propiedad del input a la del ts -->
+  <label for="name">Hero name:</label>
+  <input id="name" placeholder="name" [(ngModel)]="hero.name" />
+</div>
+
+<div>
+  <label for="new-hero"> Hero name:</label>
+  <input id="new-hero" #heroName />
+
+  <button type="button" class="add-button" (click)="add(heroName.value); heroName.value = ''">
+    ADD HERO
+  </button>
+</div>
+
+<!-- Uso del @for -->
+<div class="heroes-list">
+  <h2>My Heroes</h2>
+  <ul class="heroes">
+    @for (hero of heroes; track hero) {
+      <li>
+        <!-- <button type="button" [class.selected]="hero === selectedHero" (click)="onSelect(hero)"> -->
+
+        <!-- Retiramos el botón y envolvemos el routerLink en un <a> -->
+        <a routerLink="/detail/{{ hero.id }}">
+          <span class="badge">{{ hero.id }} </span>{{ hero.name }}
+        </a>
+        <button type="button" class="delete" (click)="delete(hero)">X</button>
+        <!-- </button> -->
+      </li>
+    }
+  </ul>
+</div>
